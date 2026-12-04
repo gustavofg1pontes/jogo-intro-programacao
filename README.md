@@ -4,8 +4,8 @@ Jogo estilo Flappy Bird feito em Python com [pygame](https://www.pygame.org/): v
 
 ## Requisitos
 
-- **Python 3.9 ou mais novo** (o projeto foi desenvolvido com Python 3.14)
-- **pip** (já vem junto com o Python)
+- **Python 3.9 ou mais novo** 
+- **pip**
 
 Para conferir a versão instalada:
 
@@ -91,33 +91,3 @@ flappyBird/
 ├── gerar_montanha.py    # gera os sprites das montanhas
 └── gerar_nuvem.py       # gera os sprites das nuvens
 ```
-
-## Regenerar sons e imagens (opcional)
-
-Os sons e as imagens já vêm prontos. Se quiser alterá-los e gerar de novo, instale as dependências extras:
-
-```bash
-pip install -r requirements-extras.txt
-python gerar_sons.py
-python gerar_montanha.py
-python gerar_nuvem.py
-```
-
-Para trocar um som por outro, coloque na pasta `sons/` um arquivo `.wav`, `.ogg` ou `.mp3` com o mesmo nome (por exemplo `ponto.wav` ou `musica_jogo.ogg`).
-
-## Problemas comuns
-
-**`ModuleNotFoundError: No module named 'pygame'`**
-O pygame não foi instalado, ou o ambiente virtual não está ativo. Ative o `venv` e rode `pip install -r requirements.txt` de novo.
-
-**Erro ao instalar o pygame em uma versão muito nova do Python**
-Pode ser que ainda não exista pacote pronto do pygame para a sua versão. Uma alternativa compatível é o `pygame-ce`: rode `pip install pygame-ce` no lugar de `pip install pygame`.
-
-**Sem som**
-O jogo roda normalmente sem áudio caso não encontre uma saída de som. Confira o volume do computador e se o som não está desligado no jogo (tecla **N**). Verifique também se a pasta `sons/` está junto do projeto.
-
-**Recordes não salvam ou aparecem zerados**
-Rode o jogo de dentro da pasta `flappyBird`, pois o `pontuacoes.txt` é lido a partir da pasta atual.
-
-**Joystick não é reconhecido**
-Conecte o controle **antes** de abrir o jogo. Ao iniciar, o terminal mostra `Joystick conectado: ...` ou `Nenhum joystick encontrado`.
