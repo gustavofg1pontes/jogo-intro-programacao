@@ -1,4 +1,4 @@
-# Stallinho ✈️
+# Flappy Plane ✈️
 
 Jogo estilo Flappy Bird feito em Python com [pygame](https://www.pygame.org/): você pilota um aviãozinho entre montanhas e nuvens, com efeitos sonoros, música, placar de recordes e suporte a joystick.
 
