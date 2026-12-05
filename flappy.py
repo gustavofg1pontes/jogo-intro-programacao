@@ -90,6 +90,7 @@ def main():
                     audio.alternar_mudo()
 
                 if e.key in (pygame.K_ESCAPE, pygame.K_m):
+                    audio.parar_musica()
                     return  # volta para o menu principal
 
                 if estado == "fim":
