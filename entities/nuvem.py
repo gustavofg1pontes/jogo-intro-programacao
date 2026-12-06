@@ -52,7 +52,6 @@ def montar_nuvem(largura, altura):
         h = min(corpo_h, y)
         y -= h
         linha(y, "corpo_esq", "corpo_meio", "corpo_dir", h)        #repete a linha até o final da tela
-        y += h
         
 
     return surf
