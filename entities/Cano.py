@@ -5,16 +5,17 @@ from entities.nuvem import montar_nuvem, largura_minima as larg_min_nuvem
 
 QUEDA = 1.2            
 SUAVIZACAO = 0.2
-VEL_CANOS = 30
+VEL_CANOS = 30     #velocidade horizontal
 
 LARGURA, ALTURA = 1400, 800
 
 class Cano:
     def __init__(self):
-        self.espaco_canos = random.randint(150, 300)
-        self.largura_cano = random.randint(max(larg_min_montanha(), larg_min_nuvem()), 1400)
-        self.x = LARGURA + 20
-        self.topo_h = random.randint(80, ALTURA - self.espaco_canos - 80)
+        self.espaco_canos = random.randint(150, 300)      #entre um obstaculo e outro surgir
+        self.largura_cano = random.randint(max(larg_min_montanha(), larg_min_nuvem()), 1400)   
+                                                                   #espaco entre nuvem e montanha
+        self.x = LARGURA + 20       # onde surgem os canos
+        self.topo_h = random.randint(80, ALTURA - self.espaco_canos - 80)     
         self.passou = False
         self.img_montanha = None
         self.img_nuvem = None
@@ -23,7 +24,7 @@ class Cano:
         self.x -= VEL_CANOS
 
     def rects(self):
-        topo = pygame.Rect(self.x, 0, self.largura_cano, self.topo_h)
+        topo = pygame.Rect(self.x, 0, self.largura_cano, self.topo_h)      #hitbox da nuvem e montanha
         base_y = self.topo_h + self.espaco_canos
         base = pygame.Rect(self.x, base_y, self.largura_cano, ALTURA - base_y)
         return topo, base

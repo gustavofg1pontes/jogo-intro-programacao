@@ -1,11 +1,11 @@
 import pygame
 
-VEL_AVIAO = 20
+VEL_AVIAO = 20   #velocidade vertical
 QUEDA = 1.2
 SUAVIZACAO = 0.2
-VEL_CANOS = 30
+VEL_CANOS = 30     #velocidade horizontal
 LARGURA, ALTURA = 1400, 800
-
+#configuracao controle
 ZONA_MORTA = 0.1
 VEL_JOYSTICK = 15
 
@@ -14,11 +14,11 @@ VERMELHO = (200, 40, 40)
 
 class Aviao:
     def __init__(self):
-        self.x = 400
+        self.x = 400       #posicao na tela
         
-        self.y = float(ALTURA // 2)
-        self.w = 60
-        self.h = 26
+        self.y = float(ALTURA // 2)    #posicao na tela 
+        self.w = 60        #width do aviao
+        self.h = 26        # height do aviao
         self.vy = 0.0
         self.inclinacao = 0.0
         self.helice = 0
@@ -27,12 +27,12 @@ class Aviao:
     def mover(self, teclas, joystick=None):
         if teclas[pygame.K_s]:
             alvo = -VEL_AVIAO
-        elif teclas[pygame.K_w]:
+        elif teclas[pygame.K_w]:    #movimentacao
             alvo = VEL_AVIAO
         else:
             alvo = QUEDA
 
-        # joystick
+        # joystick conectado ou nao
         if joystick is not None:
             eixo_y = joystick.get_axis(1)
 
@@ -40,12 +40,12 @@ class Aviao:
                 alvo = -eixo_y * VEL_JOYSTICK
 
         self.vy += (alvo - self.vy) * SUAVIZACAO
-        self.y += self.vy
+        self.y += self.vy                                #queda
 
         self.y = max(
             self.h // 2,
             min(ALTURA - self.h // 2, self.y)
-        )
+        )                                                 #maximos e minimos 
         
         alvo_inc = max(-30, min(30, -self.vy * 5))
         self.inclinacao += (alvo_inc - self.inclinacao) * 0.15
@@ -54,7 +54,7 @@ class Aviao:
         self.helice += 1
 
         
-        if self.helice % 4 == 0:
+        if self.helice % 4 == 0:                            # animacao helice e fumaca
             self.fumaca.append([self.x - 32, self.y, 5.0])
 
         for f in self.fumaca:
@@ -68,10 +68,10 @@ class Aviao:
 
     def rect(self):
         return pygame.Rect(int(self.x - self.w // 2 + 4), int(self.y - self.h // 2 + 2),
-                           self.w - 8, self.h - 4)
+                           self.w - 8, self.h - 4)                                        #hitbox do aviao
 
     def desenhar(self, tela):
-        # fumaça
+        # desenha fumaça
         for fx, fy, r in self.fumaca:
             pygame.draw.circle(tela, (235, 235, 240), (int(fx), int(fy)), int(r))
 

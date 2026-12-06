@@ -8,7 +8,7 @@ _pecas = {}
 
 
 def _carregar_pecas():
-    """Carrega os 6 pedaços uma vez só (precisa da janela já criada)."""
+    
     if not _pecas:
         for nome in NOMES:
             with (PASTA / f"{nome}.png").open("rb") as arquivo:
@@ -22,14 +22,10 @@ def largura_minima():
 
 
 def montar_nuvem(largura, altura):
-    """
-    Monta uma nuvem com exatamente largura x altura, repetindo os pedaços
-    do meio em vez de esticar a imagem. A parte fofinha fica embaixo
-    (virada pro buraco) e o corpo sobe até o teto.
-    """
+    
     p = _carregar_pecas()
-    esq_w = p["base_esq"].get_width()
-    dir_w = p["base_dir"].get_width()
+    esq_w = p["base_esq"].get_width()         #pega as dimensoes das imagens
+    dir_w = p["base_dir"].get_width() 
     base_h = p["base_meio"].get_height()
     corpo_h = p["corpo_meio"].get_height()
 
@@ -40,29 +36,23 @@ def montar_nuvem(largura, altura):
     x_fim_meio = largura - dir_w            # onde termina a parte que repete
 
     def linha(y, esq, meio, dir_, h):
-        surf.blit(p[esq], (0, y), (0, 0, esq_w, h))
-        surf.blit(p[dir_], (x_fim_meio, y), (0, 0, dir_w, h))
+        surf.blit(p[esq], (0, y), (0, 0, esq_w, h))            #desenha a parte esquerda da montanha
+        surf.blit(p[dir_], (x_fim_meio, y), (0, 0, dir_w, h))  #desenha a parte direita da montanha
         x = esq_w
         while x < x_fim_meio:
             w = min(p[meio].get_width(), x_fim_meio - x)
-            surf.blit(p[meio], (x, y), (0, 0, w, h))
+            surf.blit(p[meio], (x, y), (0, 0, w, h))            #desenha o meio
             x += w
 
     y_base = altura - base_h
-    linha(y_base, "base_esq", "base_meio", "base_dir", base_h)
-
-    y = y_base                              # corpo: de baixo pra cima até o teto
+    linha(y_base, "base_esq", "base_meio", "base_dir", base_h)       #cria uma linha de imagem com a 
+                                                                      # esquerda, meio e direita da montanha
+    y = y_base                              
     while y > 0:
         h = min(corpo_h, y)
         y -= h
-        # se o último pedaço for cortado, mostra a parte de baixo dele
-        linha_y = y
-        surf.blit(p["corpo_esq"], (0, linha_y), (0, corpo_h - h, esq_w, h))
-        surf.blit(p["corpo_dir"], (x_fim_meio, linha_y), (0, corpo_h - h, dir_w, h))
-        x = esq_w
-        while x < x_fim_meio:
-            w = min(p["corpo_meio"].get_width(), x_fim_meio - x)
-            surf.blit(p["corpo_meio"], (x, linha_y), (0, corpo_h - h, w, h))
-            x += w
+        linha(y, "corpo_esq", "corpo_meio", "corpo_dir", h)        #repete a linha até o final da tela
+        y += h
+        
 
     return surf

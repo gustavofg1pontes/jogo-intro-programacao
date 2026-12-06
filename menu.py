@@ -3,7 +3,7 @@ import sys
 from collections import defaultdict
 import pygame
 
-pygame.init() 
+pygame.init()
 
 import flappy
 from flappy import (
@@ -25,10 +25,13 @@ audio.iniciar()
 
 TEXTO = AZUL_ESCURO
 
+# opções que aparecem no menu principal
 OPCOES = ["Jogar", "Recordes", "Controles", "Sair"]
 
+# tamanho dos botões e espaço entre eles
 BOTAO_L, BOTAO_A, ESPACO = 360, 70, 22
 
+# textos que aparecem na tela de controles
 LINHAS_CONTROLES = [
     "S: sobe",
     "W: desce",
@@ -39,6 +42,7 @@ LINHAS_CONTROLES = [
 ]
 
 
+# organiza os botões no centro da tela
 def rects_botoes():
     y0 = 330
     x = LARGURA // 2 - BOTAO_L // 2
@@ -46,12 +50,14 @@ def rects_botoes():
             for i in range(len(OPCOES))]
 
 
+# desenha um botão e muda sua cor quando ele está selecionado
 def desenhar_botao(rect, rotulo, selecionado):
     pygame.draw.rect(tela, VERMELHO if selecionado else BRANCO, rect, border_radius=18)
     s = fonte_botao.render(rotulo, True, BRANCO if selecionado else TEXTO)
     tela.blit(s, s.get_rect(center=rect.center))
 
 
+# desenha o fundo e, se necessário, também o avião
 def fundo(offset, aviao):
     tela.fill(CEU)
     desenhar_nuvens(tela, offset)
@@ -59,19 +65,22 @@ def fundo(offset, aviao):
         aviao.desenhar(tela)
 
 
+# cria um avião que fica aparecendo no menu como decoração
 def novo_aviao_decorativo():
     a = Aviao()
     a.x = 1080
     return a
 
 
+# faz o avião do menu ficar subindo e descendo suavemente
 def animar_aviao(aviao, t):
-    aviao.mover(defaultdict(bool)) 
+    aviao.mover(defaultdict(bool))
     aviao.y = 560 + math.sin(t / 500) * 40
     aviao.inclinacao = math.cos(t / 500) * 12
     aviao.x = 1080
 
 
+# mostra uma tela com informações e espera o jogador apertar algo para voltar
 def tela_info(titulo, linhas):
     offset = 0
     while True:
@@ -90,6 +99,7 @@ def tela_info(titulo, linhas):
         fundo(offset, None)
         texto_central(tela, titulo, 100, fonte_secao)
 
+        # organiza as informações em linhas, mantendo um espaço entre elas
         for i, linha in enumerate(linhas):
             texto_central(tela, linha, 270 + i * 60, fonte_texto, TEXTO)
 
@@ -99,23 +109,27 @@ def tela_info(titulo, linhas):
         clock.tick(FPS)
 
 
+# carrega e mostra as três melhores pontuações
 def tela_recordes():
     pontuacoes = recorde_manager.carregar_pontuacoes()
     linhas = [f"{i + 1}º: {pontuacoes[i]} pontos" for i in range(3)]
     tela_info("RECORDES", linhas)
 
 
+# mostra as instruções de como jogar
 def tela_controles():
     tela_info("CONTROLES", LINHAS_CONTROLES)
 
 
 def executar():
+    # prepara o menu e deixa o primeiro botão selecionado
     selecionado = 0
     offset = 0
     aviao = novo_aviao_decorativo()
     ultimo_joy = 0
     botoes = rects_botoes()
 
+    # executa a opção escolhida pelo jogador
     def escolher(indice):
         nonlocal aviao
         opcao = OPCOES[indice]
@@ -138,6 +152,7 @@ def executar():
     while True:
         agora = pygame.time.get_ticks()
 
+        # verifica os comandos do teclado, mouse e joystick
         for e in pygame.event.get():
             if e.type == pygame.QUIT:
                 pygame.quit()
@@ -162,6 +177,7 @@ def executar():
                     pygame.quit()
                     sys.exit()
 
+            # destaca o botão quando o mouse passa por cima dele
             if e.type == pygame.MOUSEMOTION:
                 for i, r in enumerate(botoes):
                     if r.collidepoint(e.pos):
@@ -169,16 +185,18 @@ def executar():
                             audio.tocar("mover")
                         selecionado = i
 
+            # abre a opção clicada com o mouse
             if e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
                 for i, r in enumerate(botoes):
                     if r.collidepoint(e.pos):
                         selecionado = i
                         escolher(i)
 
+            # confirma a opção selecionada usando o botão do joystick
             if e.type == pygame.JOYBUTTONDOWN and e.button == 0:
                 escolher(selecionado)
 
-        # navegação joystick
+        # permite navegar pelo menu usando o analógico do joystick
         if joystick is not None and agora - ultimo_joy > 250:
             eixo = joystick.get_axis(1)
 
@@ -192,10 +210,12 @@ def executar():
                 ultimo_joy = agora
                 audio.tocar("mover")
 
+        # atualiza o cenário e a animação do avião a cada quadro
         offset += 1
         animar_aviao(aviao, agora)
         fundo(offset, aviao)
 
+        # mostra o título, as instruções e o estado atual do som
         texto_central(tela, "Flappy Plane", 90, fonte_titulo)
         texto_central(tela, "W / S ou setas para escolher  •  ENTER para confirmar", 230, fonte_pequena)
 
@@ -206,6 +226,7 @@ def executar():
             fonte_pequena
         )
 
+        # desenha todas as opções e destaca a que está selecionada
         for r, rotulo, sel in zip(botoes, OPCOES, range(len(OPCOES))):
             desenhar_botao(r, rotulo, sel == selecionado)
 
